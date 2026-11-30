@@ -57,7 +57,7 @@ private:
 	{
 		auto cls = parent.attr(name.c_str());
 		auto ism = pybind11::is_method(cls);
-		auto custom_getstate = [](pybind11::object const& self) {
+		auto custom_getstate = [](pybind11::object const& self) -> pybind11::tuple {
 			auto& thing = self.cast<T const&>();
 			std::stringstream ss;
 			{
